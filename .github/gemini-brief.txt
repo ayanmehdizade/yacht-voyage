@@ -1,2 +1,1 @@
-Gemini, confirm your connection to Yacht Voyage.
-Reply exactly: YV_READY
+Review a premium Turkish yacht charter homepage UX. A scroll-driven WebGL trip moves from sunset at sea to deck to salon. Visitors then filter yachts by port, date and guests and prepare an inquiry without live availability. Give five short actionable recommendations for mobile usability, realism and trust. No code.
