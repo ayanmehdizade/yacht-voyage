@@ -1,0 +1,53 @@
+name: Yacht Voyage Gemini
+on:
+  push:
+    branches: [team/gemini-review]
+    paths: ['.github/workflows/yacht-gemini.yml', '.github/gemini-brief.txt']
+permissions:
+  contents: read
+jobs:
+  consult:
+    if: github.repository == 'ayanmehdizade/yacht-voyage' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read optional design brief
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, os, pathlib, urllib.request as u, urllib.error as e, json
+          url = "https://api.github.com/repos/ayanmehdizade/yacht-voyage/contents/.github/gemini-brief.txt?ref=" + os.environ['GITHUB_SHA']
+          try:
+              req = u.Request(url, headers={"Authorization":"Bearer " + os.environ["GH_TOKEN"]})
+              with u.urlopen(req, timeout=20) as r:
+                  content = json.load(r)
+              assert content['type']=='file' and content['size']<=5000
+              pathlib.Path('brief.txt').write_bytes(base64.b64decode(content['content']))
+          except e.HTTPError as err:
+              if err.code != 404: raise
+          PY
+      - name: Verify Gemini or request an advisory review
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, json, pathlib, urllib.request as u, urllib.error as e
+          key = os.environ.get('GEMINI_KEY','').strip()
+          if not key: raise SystemExit('Missing GEMINI_API_KEY')
+          brief = pathlib.Path('brief.txt')
+          check = not brief.exists()
+          prompt = 'Reply with only YV_READY' if check else 'Advise on yacht website design. Answer in Azerbaijani, in up to 5 actionable points. Do not include code or links.\n'+brief.read_text()
+          payload = {'contents':[{'parts':[{'text':prompt}]}],'generationConfig':{'maxOutputTokens':128 if check else 1100}}
+          url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'
+          req = u.Request(url, data=json.dumps(payload).encode(),headers={'Content-Type':'application/json','x-goog-api-key':key})
+          try:
+              with u.urlopen(req,timeout=60) as r: data=json.load(r)
+          except e.HTTPError as err:
+              raise SystemExit('Gemini HTTP '+str(err.code))
+          answer=' '.join(p.get('text','') for p in data['candidates'][0]['content']['parts'] if not p.get('thought')).strip()
+          if not answer or (check and 'YV_READY' not in answer): raise SystemExit('No valid reply')
+          print('Gemini ready')
+          if not check:
+              for line in answer.splitlines(): print('Review | '+line.replace('::','-').replace('##[','-'))
+          PY
