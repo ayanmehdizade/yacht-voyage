@@ -1,1 +1,2 @@
-Connection test only. Respond exactly: YV_READY
+Gemini, confirm your connection to Yacht Voyage.
+Reply exactly: YV_READY
