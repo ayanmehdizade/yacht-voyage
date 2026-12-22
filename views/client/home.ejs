@@ -1,4 +1,4 @@
-<%- include('../partials/header') %>
+<%- include('../partials/header', {voyageHome:true}) %>
 
 <% const homeIsEn = (typeof isEn !== 'undefined') ? Boolean(isEn) : (typeof lang !== 'undefined' && lang === 'en'); %>
 
@@ -21,25 +21,10 @@
 <% const homeCats = (typeof categories !== 'undefined' && Array.isArray(categories)) ? categories : []; %>
 <% const homeCaptains = (typeof captains !== 'undefined' && Array.isArray(captains)) ? captains : []; %>
 
-<section class="relative bg-[#0B1F3A] text-white overflow-x-clip">
-    <img src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=1200&q=85"
-         onerror="fallbackYachtImg(this)"
-         alt="YachtVoyage Hero"
-         class="absolute inset-0 w-full h-full object-cover opacity-35">
-    <div class="absolute inset-0 bg-gradient-to-r from-[#0B1F3A] via-[#0B1F3A]/85 to-transparent"></div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-20 md:py-24 relative z-10">
-        <div class="max-w-2xl space-y-4">
-            <h1 class="text-4xl md:text-6xl font-extrabold leading-[1.1] tracking-tight">
-                <%= homeIsEn ? 'Discover a Unique Yacht Experience' : 'Eşsiz Yat Deneyimini Keşfedin' %>
-            </h1>
-            <p class="text-slate-200 text-base md:text-lg leading-relaxed">
-                <%= homeIsEn
-                    ? 'Private yacht charters, daily tour packages and transparent itinerary details across Göcek, Marmaris, Fethiye and Bodrum coves.'
-                    : 'Göcek, Marmaris, Fethiye ve Bodrum koylarında özel yat kiralama, günlük tur paketleri ve şeffaf içerik bilgisi.' %>
-            </p>
-        </div>
-
+<%- include('../partials/voyage',{english:homeIsEn}) %>
+<section id="plan" style="background:#f4f2ec;padding:clamp(40px,6vw,90px) 5vw">
+    <div style="max-width:1152px;margin:auto">
+        <h2 style="font:normal clamp(36px,4vw,64px)/1.1 Georgia,serif;color:#0b2834"><%= homeIsEn ? 'Plan your voyage' : 'Seyahatinizi planlayın' %></h2>
         <form action="/yachts" method="GET" class="mt-9 bg-white text-slate-900 p-3 md:p-3.5 rounded-2xl shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-2 items-center max-w-6xl">
             <div class="yv-dropdown relative md:col-span-3 px-3.5 py-2 rounded-xl hover:bg-slate-50 transition">
                 <input type="hidden" name="location" value="<%= defaultDep.name %>">

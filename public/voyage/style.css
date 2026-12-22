@@ -1,0 +1,79 @@
+html:has(#voyage),body:has(#voyage){margin:0;overflow-x:clip}
+#voyage{--cream:#fffbf2;--pad:5.5vw;position:relative;color:var(--cream);font:500 14px/1.4 'Plus Jakarta Sans',Arial,sans-serif;background:#082332}
+#voyage *{box-sizing:border-box}
+#voyage a,#voyage button{color:inherit;cursor:pointer;text-decoration:none;background:none;font:inherit;padding:0;border:0}
+#voyage :focus-visible{outline:3px solid #87edeb;outline-offset:5px}
+#voyage.ready{height:410svh}
+#deck{position:sticky;top:0;height:100svh;min-height:430px;overflow:hidden;background:#0d3343 url(/voyage/poster.webp) center/cover}
+#deck canvas,.veil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#deck canvas{opacity:0;transition:opacity .45s}
+.ready #deck canvas{opacity:1}
+.veil{background:linear-gradient(180deg,rgba(4,22,32,.65),transparent 26%,transparent 72%,rgba(1,18,27,.82)),linear-gradient(90deg,rgba(0,20,31,var(--shade,.71)),transparent 64%)}
+.mast,.voy-foot,.controls,.mark,#voy-nav,.entry,.stages,.eyebrow,#voyage .descend{display:flex;align-items:center}
+.mast,.voy-foot{position:absolute;z-index:3;left:var(--pad);right:var(--pad);justify-content:space-between}
+.mast{height:clamp(78px,11vh,110px);border-bottom:1px solid #ffffff40;top:0}
+#voyage .mark{gap:10px;font:normal 26px/1 Georgia,serif;letter-spacing:-1px}
+.mark small{display:block;font:500 8px/1 Arial;letter-spacing:3.3px;text-align:center;margin-top:6px}
+#voy-nav,.controls{gap:2.15vw;font-size:13px}
+#voyage nav a:hover,#voyage .skip:hover{color:#baf2ee}
+#voyage .reserve{border:1px solid #ffffffa8;border-radius:40px;padding:12px 21px}
+#voyage .hamb{display:none}
+.opening{position:absolute;left:var(--pad);top:49%;transform:translateY(-50%);z-index:1}
+.eyebrow,.voy-foot{letter-spacing:2.7px;font-size:11px;font-weight:600}
+.eyebrow i{width:44px;height:1px;background:#e5c699;margin-right:16px}
+#voyage h1{font:400 clamp(54px,6.15vw,125px)/1.01 Georgia,'Times New Roman',serif;margin:25px 0 38px;letter-spacing:-.056em;color:inherit}
+#voyage h1 em{font-weight:400;color:#fff1d5}
+.entry{gap:2vw;font-size:14px}
+#voyage .primary{padding:16px 24px;display:flex;align-items:center;gap:25px;border-radius:32px;background:var(--cream);color:#092934;font-weight:600;transition:background .25s}
+.primary span{font:22px/1 Arial}
+#voyage .primary:hover,#voyage .reserve:hover{background:#adede5;color:#082332}
+#voyage .entry a+a{border-bottom:1px solid #ffffff99;padding:6px 0}
+.voy-foot{bottom:5vh;letter-spacing:.05em;font-size:12px;text-shadow:0 1px 6px #041e2e}
+#voyage:not(.ready) .voy-foot{display:none}
+#voyage .descend{gap:13px}
+.descend span{display:grid;place-items:center;width:40px;height:40px;border:1px solid #fff9;border-radius:50%;font-size:21px}
+.voy-foot b{font-weight:500}
+.stages{position:absolute;left:50%;transform:translateX(-50%);gap:1.7vw;white-space:nowrap}
+#voyage .stages button{min-height:44px;opacity:.68;display:flex;align-items:center;gap:10px}
+#voyage .stages [aria-current=true]{opacity:1}
+.stages button:not([aria-current=true]) b{display:none}
+.stages [aria-current=true] span{color:#f2d7a0}
+.stages [aria-current=true] b:before{content:'';width:36px;height:1px;background:currentColor;display:inline-block;vertical-align:middle;margin-right:10px}
+.waterline{background:#99eee1;height:3px;position:absolute;bottom:0;width:var(--progress,0%)}
+body:has(#voyage.sailing) #conciergeConfig+div{visibility:hidden}
+@media(max-width:1090px){
+ #voyage .hamb{display:grid;gap:6px;padding:12px 4px}
+ .hamb span{display:block;height:1.5px;width:25px;background:currentColor}
+ #voy-nav{display:none;position:absolute;right:0;top:94%;background:#082836;padding:20px 26px;box-shadow:0 10px 30px #0003;border-radius:12px}
+ #voy-nav.shown{display:grid;gap:0}
+ #voyage nav a{padding:12px 20px 12px 0}
+ .controls{gap:22px}
+}
+@media(max-aspect-ratio: 103/100){
+ #deck{background-image:url(/voyage/portrait.webp)}
+ .opening{top:14%;transform:none}
+ #voyage h1{font-size:clamp(44px,min(12vw,6.25svh),78px);margin:13px 0 22px}
+ .veil{background:linear-gradient(180deg,#031e30aa,rgba(6,34,48,var(--shade,.6)) 24%,transparent 58%,transparent 72%,#031923db)}
+ .entry{gap:22px;font-size:13px}
+ #voyage .primary{padding:12px 17px;gap:14px}
+ .eyebrow{font-size:9px}
+ .mast{height:10svh;min-height:62px}
+ .voy-foot{bottom:4svh}
+ .descend b,.stages [aria-current=true] b:before{display:none}
+ #voyage .stages button{min-width:32px;justify-content:center;gap:5px}
+ .stages{left:47%;font-size:11px;gap:6px}
+}
+@media(max-width:620px){
+ #voyage .mark{font-size:22px}
+ .mark small{font-size:7px;letter-spacing:2.5px}
+ .mark svg{width:32px}
+ #voyage .reserve{font-size:11px;padding:9px 12px}
+ .controls{gap:13px;font-size:12px}
+ .entry{font-size:12px;gap:16px}
+}
+@media(max-width:374px){#voyage .reserve{display:none}.entry{gap:11px}.mark svg{width:25px}}
+@media(max-height:540px) and (orientation:landscape){
+ .mast{height:60px}#deck{min-height:320px}#voyage h1{font-size:42px;margin:8px 0 14px}
+ .opening{top:51%}.entry{font-size:12px}#voyage .primary{padding:10px 15px}
+ .voy-foot{bottom:2vh}.descend b{display:none}
+}
